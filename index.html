@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheris Engine v2.0 | Mobile Developer Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/brython@3.11.0/brython.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/brython@3.11.0/brython_stdlib.js"></script>
+</head>
+<body onload="brython()">
+
+    <div class="app-container">
+        <header class="top-nav">
+            <div class="brand">
+                <span class="pulse"></span>
+                <h1>AETHERIS<span>ENGINE</span></h1>
+            </div>
+            <div class="logo-area">
+                <img src="your-logo-red.png" alt="Logo" class="glow-logo" onerror="this.src='https://via.placeholder.com/40x40/ff0000/ffffff?text=AE'">
+            </div>
+        </header>
+
+        <main class="workbench">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <span>PROJECT FILES</span>
+                    <button class="add-btn" onclick="createNewFile()">+</button>
+                </div>
+                <nav id="fileList" class="file-nav"></nav>
+                <div class="sidebar-footer">
+                    <button onclick="saveProject()" class="status-indicator" id="saveStatus">SYNCED</button>
+                </div>
+            </aside>
+
+            <section class="editor-section">
+                <div class="editor-header">
+                    <div class="file-info">
+                        <span id="fileIcon">📄</span>
+                        <strong id="activeFileName">index.html</strong>
+                    </div>
+                    <div class="editor-actions">
+                        <button onclick="openSettings()">SETTINGS</button>
+                    </div>
+                </div>
+                <div class="textarea-wrapper">
+                    <textarea id="editor" spellcheck="false" oninput="trackChanges()"></textarea>
+                </div>
+                <button class="mega-run-btn" onclick="buildAndRun()">
+                    RUN PROJECT <span>▶</span>
+                </button>
+            </section>
+
+            <section class="preview-section">
+                <div class="preview-header">LIVE OUTPUT</div>
+                <div class="preview-window">
+                    <iframe id="outputFrame"></iframe>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bottom-bar">
+            <div class="tools">
+                <button onclick="exportToZip()">EXPORT ZIP</button>
+                <button onclick="exportToJSON()">BACKUP JSON</button>
+                <button onclick="loadTutorial()">TUTORIAL</button>
+            </div>
+            <div class="version">V2.0.4 - DARK STABLE</div>
+        </footer>
+    </div>
+
+    <div id="overlay" class="overlay" onclick="closeModal()"></div>
+    <div id="settingsModal" class="modal">
+        <h3>FILE CONFIGURATION</h3>
+        <div class="input-group">
+            <label>Filename</label>
+            <input type="text" id="nodeName" oninput="syncMeta()">
+        </div>
+        <div class="input-group">
+            <label>Language Mode</label>
+            <select id="nodeLang" onchange="syncMeta()">
+                <option value="html">HTML5</option>
+                <option value="css">CSS3</option>
+                <option value="js">JavaScript</option>
+                <option value="python">Python</option>
+                <option value="backend">API (Mock)</option>
+            </select>
+        </div>
+        <div class="modal-footer">
+            <button class="delete-btn" onclick="deleteFile()">DELETE</button>
+            <button class="close-btn" onclick="closeModal()">CLOSE</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
